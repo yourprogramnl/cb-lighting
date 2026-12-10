@@ -12,8 +12,7 @@ export default async function handler(req, res) {
     "/projecten.html",
     "/nieuws.html",
     "/over-cb-lighting.html",
-    "/contact.html",
-    "/algemene-voorwaarden.html"
+    "/contact.html"
   ];
 
   let projecten = [];
