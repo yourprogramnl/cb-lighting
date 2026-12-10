@@ -15,6 +15,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/stijl.css">
+  <style>
+    /* De portretfoto altijd helemaal tonen, nooit afsnijden */
+    .beeld.portretvak { background-size: contain !important; background-repeat: no-repeat; background-position: center !important; background-color: #eef2f6; }
+  </style>
 </head>
 <body>
 
@@ -55,7 +59,7 @@
       </div>
     </div>
     <div>
-      <div class="beeld" data-foto="portret" data-fotofocus="center top" style="max-width:300px;min-height:530px;margin:0 auto">
+      <div class="beeld portretvak" data-foto="portret" style="max-width:300px;min-height:537px;margin:0 auto">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="width:45%" aria-hidden="true">
           <circle cx="60" cy="42" r="22" fill="#33465e"/>
           <path d="M20 108c4-24 20-34 40-34s36 10 40 34" fill="#33465e"/>
