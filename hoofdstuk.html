@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIALux-uitleg | CB-lighting</title>
+  <meta name="description" content="Een hoofdstuk uit de DIALux-uitleg van Chris Bakker: lichtberekeningen maken in DIALux evo.">
+  <link rel="canonical" href="https://cb-lighting.nl/dialux-uitleg.html" id="canoniek">
+  <meta property="og:image" content="https://cb-lighting.nl/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/stijl.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="CB Lighting, naar de homepage">
+      <img src="/assets/logo-wit.png" alt="CB Lighting, lichtberekeningen">
+    </a>
+    <a class="belknop" href="#" aria-label="Bel CB-lighting"><svg viewBox="0 0 24 24" fill="none" stroke="#0c1929" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+    <button class="hamburger" aria-label="Menu openen"><span></span><span></span><span></span></button>
+    <nav class="menu">
+      <a href="/">Home</a>
+      <a href="/over-cb-lighting.html">Over CB-lighting</a>
+      <a href="/lichtberekeningen.html">Lichtberekeningen</a>
+      <a href="/dialux-uitleg.html" class="actief">DIALux-uitleg</a>
+      <a href="/nieuws.html">Nieuws</a>
+      <a href="/projecten.html">Projecten</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap" style="padding-bottom:56px">
+    <p class="terugregel"><a href="/dialux-uitleg.html">&larr; Alle hoofdstukken</a></p>
+    <p class="hoofdstuklabel" id="h-nummer" style="display:none"></p>
+    <h1 id="b-titel">Hoofdstuk wordt geladen...</h1>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap">
+    <div class="projectfoto" id="b-foto" style="display:none"><img id="b-fotoimg" src="" alt=""></div>
+    <div class="projecttekst gidstekst" id="b-tekst"></div>
+
+    <div class="gidsnav" id="h-nav" style="display:none"></div>
+
+    <div class="deelblok" id="b-delen" style="display:none">
+      <h4>Dit hoofdstuk delen</h4>
+      <div class="deelrij">
+        <a class="deelknop" id="deel-linkedin" target="_blank" rel="noopener" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.55V9h3.56v11.45z"/></svg>
+          LinkedIn
+        </a>
+        <a class="deelknop" id="deel-facebook" target="_blank" rel="noopener" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.25h2.77l.41-3.22H13.5V7.47c0-.93.26-1.57 1.6-1.57h1.7V3.02c-.3-.04-1.31-.13-2.48-.13-2.46 0-4.14 1.5-4.14 4.25v2.37H7.4v3.22h2.78V21h3.32z"/></svg>
+          Facebook
+        </a>
+        <a class="deelknop" id="deel-x" target="_blank" rel="noopener" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.84-6.32L5.46 21H2.38l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.16h1.7L7.4 4.74H5.57l11.1 14.42z"/></svg>
+          X
+        </a>
+        <a class="deelknop" id="deel-whatsapp" target="_blank" rel="noopener" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 2a9.9 9.9 0 0 0-8.4 15.16L2.1 22l4.98-1.5A9.9 9.9 0 1 0 12.05 2zm0 18.1c-1.6 0-3.16-.43-4.52-1.24l-.32-.19-2.96.89.9-2.88-.21-.34a8.2 8.2 0 1 1 7.11 3.76zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.37-1.7-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.18.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>
+          WhatsApp
+        </a>
+        <a class="deelknop" id="deel-mail" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          E-mail
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ctastrook">
+  <div class="wrap">
+    <div>
+      <h2 data-tekst="nw_cta_kop" data-enkel>Vragen of reacties?</h2>
+      <p data-tekst="nw_cta_tekst" data-enkel>Chris praat graag over het vak. Stuur gerust een bericht.</p>
+      <p data-telblok style="display:none;margin-top:8px">Liever direct bellen? <a data-tellink href="#" style="color:var(--gloed);font-weight:700"></a></p>
+    </div>
+    <a class="knop vol" href="/contact.html">Neem contact op</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" style="margin-bottom:14px"><img src="/assets/logo-wit.png" alt="CB Lighting"></a>
+      <p data-tekst="footer_tekst" data-enkel>Kennis en verhalen over licht en verlichting, door Chris Bakker. Bijna 25 jaar ervaring met openbare verlichting, terreinen, kantoren en bedrijfshallen.</p>
+      <p style="margin-top:12px" data-tekst="contact_adres" data-enkel>Zijpenberg 115, 2905 RN Capelle aan den IJssel</p>
+    </div>
+    <div>
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="/lichtberekeningen.html">Lichtberekeningen</a></li>
+        <li><a href="/dialux-uitleg.html">DIALux-uitleg</a></li>
+        <li><a href="/projecten.html">Projecten</a></li>
+        <li><a href="/nieuws.html">Nieuws</a></li>
+        <li><a href="/over-cb-lighting.html">Over CB-lighting</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a data-maillink href="/contact.html">Stuur een bericht</a></li>
+        <li data-telblok style="display:none"><a data-tellink href="#"></a></li>
+        <li><a href="/contact.html">Contactformulier</a></li>
+        <li><a href="https://www.linkedin.com/in/ccbakker/" target="_blank" rel="noopener">Volg Chris op LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="onderbalk">
+    <div class="wrap">
+      <span>© <span data-jaar>2026</span> CB-lighting</span>
+      <span>Concreet en betrouwbaar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/config.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/gids.js"></script>
+<script>
+(function () {
+  // Welk hoofdstuk? Uit het adres (/dialux-uitleg/naam) of uit ?slug= (voor lokaal testen)
+  var deel = location.pathname.match(/\/dialux-uitleg\/([^\/]+)\/?$/);
+  var slug = deel ? decodeURIComponent(deel[1]) : new URLSearchParams(location.search).get("slug");
+
+  function nietGevonden() {
+    document.getElementById("b-titel").textContent = "Dit hoofdstuk is niet (meer) te vinden";
+    document.getElementById("b-tekst").innerHTML =
+      '<p>Misschien is het hoofdstuk verwijderd of is het adres niet helemaal goed overgekomen. ' +
+      'Bekijk <a href="/dialux-uitleg.html">alle hoofdstukken</a>.</p>';
+    var robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.appendChild(robots);
+  }
+
+  // Tijdelijke storing: nette melding, bewust ZONDER noindex (de pagina bestaat wel)
+  function laadFout() {
+    document.getElementById("b-titel").textContent = "Het hoofdstuk kon even niet geladen worden";
+    document.getElementById("b-tekst").innerHTML =
+      '<p>Probeer het over een ogenblik opnieuw, of bekijk <a href="/dialux-uitleg.html">alle hoofdstukken</a>.</p>';
+  }
+
+  if (!slug) { nietGevonden(); return; }
+
+  // Alle hoofdstukken ophalen: zo weten we het nummer en wat het vorige en volgende is
+  cblLees("cbl_gids?select=*&gepubliceerd=eq.true&order=volgorde.asc,created_at.asc")
+    .then(function (rijen) {
+      var plek = -1;
+      rijen.forEach(function (r, i) { if (r.slug === slug) plek = i; });
+      if (plek === -1) { nietGevonden(); return; }
+      var b = rijen[plek];
+      var adres = "https://cb-lighting.nl/dialux-uitleg/" + b.slug;
+      var kaal = cblGidsKaal(b.tekst);
+
+      document.title = b.titel + " | DIALux-uitleg | CB-lighting";
+      var beschrijving = document.querySelector('meta[name="description"]');
+      if (beschrijving) beschrijving.setAttribute("content", ((b.samenvatting || "").trim() || kaal).slice(0, 155));
+      document.getElementById("canoniek").setAttribute("href", adres);
+
+      var nr = document.getElementById("h-nummer");
+      nr.textContent = "DIALux-uitleg · hoofdstuk " + (plek + 1);
+      nr.style.display = "";
+      document.getElementById("b-titel").textContent = b.titel;
+
+      if (b.foto_url) {
+        document.getElementById("b-fotoimg").src = b.foto_url;
+        document.getElementById("b-fotoimg").alt = b.titel;
+        document.getElementById("b-foto").style.display = "";
+        cblFotoPas(document.getElementById("b-fotoimg"));
+      }
+
+      var tekstEl = document.getElementById("b-tekst");
+      cblGidsOpmaak(tekstEl, b.tekst);
+
+      // Vorige en volgende hoofdstuk
+      var nav = document.getElementById("h-nav");
+      function navLink(r, klasse, label) {
+        var a = document.createElement("a");
+        a.className = klasse;
+        a.href = "/dialux-uitleg/" + r.slug;
+        a.innerHTML = "<small></small><b></b>";
+        a.querySelector("small").textContent = label;
+        a.querySelector("b").textContent = r.titel;
+        return a;
+      }
+      nav.appendChild(plek > 0 ? navLink(rijen[plek - 1], "vorige", "\u2190 Vorige hoofdstuk") : document.createElement("span"));
+      nav.appendChild(plek < rijen.length - 1 ? navLink(rijen[plek + 1], "volgende", "Volgende hoofdstuk \u2192") : document.createElement("span"));
+      if (rijen.length > 1) nav.style.display = "";
+
+      // In de bewerk-stand zijn titel, tekst en foto van dit hoofdstuk aanpasbaar.
+      // De tekst heeft opmaaktekens; cblBron geeft de bewerk-stand de echte tekst mee
+      // en cblHerteken zet hem na het opslaan weer netjes in opmaak.
+      var titelEl = document.getElementById("b-titel");
+      titelEl.setAttribute("data-rijtekst", "cbl_gids|titel|" + b.id);
+      titelEl.setAttribute("data-enkel", "");
+      tekstEl.cblBron = b.tekst;
+      tekstEl.cblHerteken = function (nieuw) { tekstEl.cblBron = nieuw; cblGidsOpmaak(tekstEl, nieuw); };
+      tekstEl.setAttribute("data-rijtekst", "cbl_gids|tekst|" + b.id);
+      document.getElementById("b-foto").setAttribute("data-rijfoto", "cbl_gids|foto_url|" + b.id + "|gids");
+      if (window.cblBewerkRij) window.cblBewerkRij();
+
+      // Deelknoppen vullen met het adres van dit hoofdstuk
+      var deelTekst = b.titel + " | DIALux-uitleg van CB-lighting";
+      document.getElementById("deel-linkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(adres);
+      document.getElementById("deel-facebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(adres);
+      document.getElementById("deel-x").href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(adres) + "&text=" + encodeURIComponent(deelTekst);
+      document.getElementById("deel-whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(deelTekst + " " + adres);
+      document.getElementById("deel-mail").href = "mailto:?subject=" + encodeURIComponent("Kijk eens: " + b.titel) +
+        "&body=" + encodeURIComponent(
+          "Hoi,\n\nIk las dit in de DIALux-uitleg van CB-lighting en moest aan jou denken.\n\n" +
+          b.titel + "\n\n\"" + kaal.slice(0, 180) + "...\"\n\n" +
+          "Het hele hoofdstuk staat hier:\n" + adres + "\n\nGroet!");
+      document.getElementById("b-delen").style.display = "";
+    })
+    .catch(laadFout);
+})();
+</script>
+</body>
+</html>

@@ -112,6 +112,20 @@
     .totaalregel { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
     .totaalregel.eind { border-top: 2px solid var(--lijn); font-weight: 800; font-size: 1.1rem; margin-top: 4px; padding-top: 10px; }
     #deel-reken .voorbeeldkolom { position: static; }
+    /* DIALux-uitleg: schrijfscherm met een breed voorbeeld ernaast */
+    .gidsgrid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) { .gidsgrid { grid-template-columns: 1fr; } }
+    .werkbalk { display: flex; gap: 8px; flex-wrap: wrap; }
+    .werkbalk .kn { padding: 8px 14px; font-size: .92rem; }
+    .uitlegkader { background: var(--wolk); border: 1px solid var(--lijn); border-radius: 10px; padding: 12px 14px; font-size: .9rem; color: var(--grijs); }
+    .gidsvoorbeeld { background: var(--wit); border: 1px solid var(--lijn); border-radius: 14px; padding: 22px; }
+    .gidsvoorbeeld .hoofdstuklabel { color: var(--amber-donker); }
+    .gidsvoorbeeld h2.titel { font-size: 1.4rem; margin-bottom: 16px; }
+    .gidsvoorbeeld .projectfoto { margin-bottom: 18px; }
+    .gidsvoorbeeld .gidstekst p, .gidsvoorbeeld .gidstekst ul { font-size: .98rem; }
+    .gidsvoorbeeld .gidstekst h2 { font-size: 1.15rem; margin-top: 24px; }
+    .lijstregel .rondje { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--nacht); color: var(--amber); font-weight: 800; }
+    .ikn:disabled { opacity: .3; cursor: default; }
     .inlogkader { max-width: 440px; margin: 60px auto; }
     .klein { color: var(--grijs); font-size: .92rem; }
   </style>
@@ -213,6 +227,11 @@
         <span class="emoji">📰</span>
         <b>Een bericht plaatsen</b>
         <span>Zet uw LinkedIn-bericht ook op de site, in één minuut.</span>
+      </button>
+      <button class="tegel" data-open="gids">
+        <span class="emoji">📘</span>
+        <b>DIALux-uitleg schrijven</b>
+        <span>Schrijf een hoofdstuk van uw uitleg over DIALux, met plaatjes erbij.</span>
       </button>
       <button class="tegel" data-open="projecten">
         <span class="emoji">🏗️</span>
@@ -324,6 +343,52 @@
     </div>
     <h3 style="margin:22px 4px 12px">Uw projecten</h3>
     <div id="projectbeheerlijst"></div>
+  </div>
+
+  <!-- DIALux-uitleg -->
+  <div class="deel" id="deel-gids">
+    <button class="terug" data-terug>← Terug naar het begin</button>
+    <div class="formgrid gidsgrid">
+    <div class="blok">
+      <h3 id="gidsformtitel">Een hoofdstuk schrijven</h3>
+      <p class="subtekst">Schrijf hier een hoofdstuk van uw DIALux-uitleg. Gewoon vertellen, zoals in uw LinkedIn-berichten. Rechts ziet u meteen hoe het op de site komt.</p>
+      <input type="hidden" id="d-id">
+      <div class="rijtje"><label for="d-titel">Titel van het hoofdstuk</label><input type="text" id="d-titel" spellcheck="true" lang="nl" placeholder="Bijvoorbeeld: Reflectiewaarden en onderhoudsfactor"></div>
+      <div class="rijtje"><label for="d-kort">Waar gaat dit hoofdstuk over? <span class="hint">(één of twee zinnen, hoeft niet)</span></label><textarea id="d-kort" style="min-height:70px" spellcheck="true" lang="nl"></textarea><div class="klein">Dit zinnetje staat op de overzichtspagina onder de titel.</div></div>
+      <div class="rijtje">
+        <label for="d-tekst">Uw uitleg</label>
+        <div class="werkbalk">
+          <button class="kn stil" type="button" id="d-kopknop">+ Tussenkopje</button>
+          <button class="kn stil" type="button" id="d-lijstknop">+ Opsomming</button>
+          <button class="kn stil" type="button" id="d-plaatjeknop">🖼️ Plaatje in de tekst</button>
+          <input type="file" id="d-plaatje" accept="image/*" style="display:none">
+        </div>
+        <textarea id="d-tekst" style="min-height:320px" spellcheck="true" lang="nl"></textarea>
+        <div class="uitlegkader">Zet de cursor op de plek waar u iets wilt hebben en klik op een van de knoppen hierboven. Een plaatje komt in de tekst te staan als een regel tussen haken, bijvoorbeeld <b>[plaatje: 123.png]</b>. Die regel kunt u knippen en plakken om het plaatje te verplaatsen. Wilt u een onderschrift? Typ dat achter een streepje: <b>[plaatje: 123.png | Het rekenraster in DIALux]</b>.</div>
+        <div id="d-taal" class="klein"></div>
+      </div>
+      <div class="rijtje"><label for="d-foto">Grote foto bovenaan het hoofdstuk <span class="hint">(hoeft niet)</span></label><input type="file" id="d-foto" accept="image/*"></div>
+      <div class="rijtje"><label style="font-weight:600"><input type="checkbox" id="d-publiek" checked> Zichtbaar op de site</label><div class="klein">Nog niet af? Haal het vinkje weg en bewaar het hoofdstuk. Dan staat het hier klaar en ziet niemand het.</div></div>
+      <div class="knopjes">
+        <button class="kn hoofd" id="d-opslaan">Zet op de site</button>
+        <button class="kn stil" id="d-taalknop">Taal controleren</button>
+        <button class="kn stil" id="d-nieuw" style="display:none">Annuleer bewerken</button>
+        <span class="status" id="d-status"></span>
+      </div>
+    </div>
+    <div class="voorbeeldkolom">
+      <div class="kopje">Zo komt het op de site:</div>
+      <div class="gidsvoorbeeld">
+        <p class="hoofdstuklabel" id="dv-nummer">DIALux-uitleg</p>
+        <h2 class="titel" id="dv-titel">Titel van het hoofdstuk</h2>
+        <div class="projectfoto" id="dv-foto" style="display:none"><img id="dv-fotoimg" alt=""></div>
+        <div class="projecttekst gidstekst" id="dv-tekst"></div>
+      </div>
+    </div>
+    </div>
+    <h3 style="margin:22px 4px 6px">Uw hoofdstukken</h3>
+    <p class="klein" style="margin:0 4px 12px">Zo staan ze op de site, van boven naar beneden. Met de pijltjes zet u een hoofdstuk hoger of lager.</p>
+    <div id="gidsbeheerlijst"></div>
   </div>
 
   <!-- Veelgestelde vragen -->
@@ -450,6 +515,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js"></script>
+<script src="js/gids.js"></script>
 <script>
 (function () {
   var C = window.CBL_CONFIG;
@@ -470,7 +536,7 @@
   });
 
   // Vaktermen die de taalcontrole niet als fout moet melden
-  var VAKWOORDEN = ["dwg", "dxf", "armatuurkeuze", "verledding", "dimprofielen", "dimprofiel", "dialux", "npr", "nen", "lichtberekening", "lichtberekeningen", "gelijkmatigheid", "mastposities", "lichtpunthoogte", "cb-lighting"];
+  var VAKWOORDEN = ["dwg", "dxf", "armatuurkeuze", "verledding", "dimprofielen", "dimprofiel", "dialux", "npr", "nen", "lichtberekening", "lichtberekeningen", "gelijkmatigheid", "mastposities", "lichtpunthoogte", "cb-lighting", "evo", "isolux", "ugr", "onderhoudsfactor", "rekenvlak", "rekenvlakken", "rekenraster", "wegprofiel", "wegprofielen", "armatuur", "armaturen", "optiek", "optieken", "reflectiewaarden", "masthoogte", "mastafstand", "lichthinder"];
   function geenVakwoord(x, tekst) {
     var woord = tekst.substr(x.offset, x.length).trim().toLowerCase();
     return VAKWOORDEN.indexOf(woord) === -1;
@@ -613,6 +679,9 @@
       toonBeheer(true);
       vulNieuwsForm(null);
       vulProjectForm(null);
+      vulGidsForm(null);
+      herstelGidsKladje();
+      laadGids();
       laadAanvragen(); laadNieuws(); laadProjecten(); laadGegevens(); laadFaq(); laadIdeeen();
     });
   }
@@ -1022,6 +1091,253 @@
         b.querySelector(".wegknop").addEventListener("click", function () {
           if (confirm('Project "' + p.titel + '" definitief verwijderen?')) {
             sb.from("cbl_projecten").delete().eq("id", p.id).then(laadProjecten);
+          }
+        });
+        doel.appendChild(b);
+      });
+    });
+  }
+
+  // ---------- DIALux-uitleg ----------
+  var dFotoBestaand = null;
+  var gidsRijen = [];
+  var KLADJE = "cblGidsKladje";
+
+  function updateGidsVoorbeeld() {
+    el("dv-titel").textContent = el("d-titel").value.trim() || "Titel van het hoofdstuk";
+    var tekst = el("d-tekst").value.trim();
+    if (tekst) { window.cblGidsOpmaak(el("dv-tekst"), tekst); }
+    else { el("dv-tekst").innerHTML = "<p>Uw uitleg verschijnt hier zodra u typt.</p>"; }
+    var f = el("d-foto").files[0];
+    var url = f ? URL.createObjectURL(f) : dFotoBestaand;
+    el("dv-foto").style.display = url ? "" : "none";
+    if (url) el("dv-fotoimg").src = url;
+    // Welk nummer krijgt dit hoofdstuk op de site?
+    var id = el("d-id").value;
+    var zichtbaar = gidsRijen.filter(function (r) { return r.gepubliceerd; });
+    var plek = -1;
+    zichtbaar.forEach(function (r, i) { if (r.id === id) plek = i; });
+    el("dv-nummer").textContent = "DIALux-uitleg · hoofdstuk " + (plek > -1 ? plek + 1 : zichtbaar.length + 1);
+  }
+
+  // Wat u typt wordt tussendoor onthouden in deze browser. Valt de verbinding weg
+  // of klikt u per ongeluk weg, dan staat de tekst er de volgende keer weer.
+  function bewaarGidsKladje() {
+    try {
+      localStorage.setItem(KLADJE, JSON.stringify({
+        id: el("d-id").value, titel: el("d-titel").value, kort: el("d-kort").value, tekst: el("d-tekst").value
+      }));
+    } catch (e) {}
+  }
+  function wisGidsKladje() { try { localStorage.removeItem(KLADJE); } catch (e) {} }
+  function herstelGidsKladje() {
+    var k = null;
+    try { k = JSON.parse(localStorage.getItem(KLADJE) || "null"); } catch (e) {}
+    if (!k || !(k.titel || k.tekst || k.kort)) return;
+    el("d-id").value = k.id || "";
+    el("d-titel").value = k.titel || "";
+    el("d-kort").value = k.kort || "";
+    el("d-tekst").value = k.tekst || "";
+    if (k.id) {
+      el("gidsformtitel").textContent = "Hoofdstuk bewerken";
+      el("d-nieuw").style.display = "";
+    }
+    updateGidsVoorbeeld();
+    var s = el("d-status");
+    s.textContent = "Uw tekst van de vorige keer is teruggezet. Hij is nog niet opgeslagen.";
+    s.className = "status ok";
+  }
+  ["d-titel", "d-kort", "d-tekst"].forEach(function (id) {
+    el(id).addEventListener("input", function () { updateGidsVoorbeeld(); bewaarGidsKladje(); });
+  });
+  el("d-foto").addEventListener("change", updateGidsVoorbeeld);
+
+  function vulGidsForm(h) {
+    el("d-id").value = h ? h.id : "";
+    el("d-titel").value = h ? h.titel : "";
+    el("d-kort").value = (h && h.samenvatting) || "";
+    el("d-tekst").value = h ? h.tekst : "";
+    groeiMee(el("d-kort")); groeiMee(el("d-tekst"));
+    el("d-publiek").checked = h ? !!h.gepubliceerd : true;
+    el("d-foto").value = "";
+    el("d-taal").textContent = "";
+    dFotoBestaand = (h && h.foto_url) || null;
+    el("gidsformtitel").textContent = h ? "Hoofdstuk bewerken" : "Een hoofdstuk schrijven";
+    el("d-nieuw").style.display = h ? "" : "none";
+    updateGidsVoorbeeld();
+    if (h) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  el("d-nieuw").addEventListener("click", function () { wisGidsKladje(); vulGidsForm(null); });
+
+  // Zet een stukje tekst op een eigen regel, op de plek van de cursor.
+  // "kies" is het stukje dat daarna geselecteerd staat, zodat u er meteen overheen typt.
+  function voegInTekst(stuk, kies) {
+    var veld = el("d-tekst");
+    var v = veld.value;
+    var voor = v.slice(0, veld.selectionStart);
+    var na = v.slice(veld.selectionEnd);
+    if (voor.trim()) voor = voor.replace(/\s*$/, "") + "\n\n"; else voor = "";
+    if (na.trim()) na = "\n\n" + na.replace(/^\s*/, ""); else na = "";
+    veld.value = voor + stuk + na;
+    veld.focus();
+    var begin = voor.length + (kies ? stuk.indexOf(kies) : stuk.length);
+    veld.setSelectionRange(begin, begin + (kies ? kies.length : 0));
+    groeiMee(veld);
+    updateGidsVoorbeeld();
+    bewaarGidsKladje();
+  }
+  el("d-kopknop").addEventListener("click", function () {
+    voegInTekst("## Typ hier het kopje", "Typ hier het kopje");
+  });
+  el("d-lijstknop").addEventListener("click", function () {
+    voegInTekst("- eerste punt\n- tweede punt", "eerste punt");
+  });
+
+  // Grote foto's (bijvoorbeeld van een telefoon) eerst verkleinen, anders wordt de pagina traag
+  function verkleinPlaatje(file) {
+    return new Promise(function (klaar) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { klaar(file); return; }
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var MAX = 1800;
+        if (img.naturalWidth <= MAX) { klaar(file); return; }
+        var doek = document.createElement("canvas");
+        doek.width = MAX;
+        doek.height = Math.round(img.naturalHeight * MAX / img.naturalWidth);
+        doek.getContext("2d").drawImage(img, 0, 0, doek.width, doek.height);
+        doek.toBlob(function (blob) {
+          klaar(blob ? new File([blob], "plaatje.jpg", { type: "image/jpeg" }) : file);
+        }, "image/jpeg", 0.88);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); klaar(file); };
+      img.src = url;
+    });
+  }
+  el("d-plaatjeknop").addEventListener("click", function () { el("d-plaatje").click(); });
+  el("d-plaatje").addEventListener("change", function () {
+    var file = el("d-plaatje").files[0];
+    if (!file) return;
+    status("d-status", "Het plaatje wordt opgehaald...");
+    verkleinPlaatje(file).then(function (klein) {
+      var ext = (klein.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      var naam = Date.now() + "." + ext;
+      return sb.storage.from(C.FOTO_BUCKET).upload("gids/" + naam, klein, { upsert: true }).then(function (res) {
+        if (res.error) throw res.error;
+        return naam;
+      });
+    }).then(function (naam) {
+      voegInTekst("[plaatje: " + naam + "]");
+      status("d-status", "Het plaatje staat in de tekst. Kijk rechts of het goed staat.", "ok");
+    }).catch(function () {
+      status("d-status", "Het plaatje toevoegen lukte niet. Probeer het nog eens.", "err");
+    }).then(function () { el("d-plaatje").value = ""; });
+  });
+
+  el("d-taalknop").addEventListener("click", function () {
+    var tekst = [el("d-titel").value, el("d-kort").value, window.cblGidsKaal(el("d-tekst").value)].join("\n\n").trim();
+    var doel = el("d-taal");
+    if (!tekst) { doel.textContent = "Er staat nog geen tekst om te controleren."; return; }
+    doel.style.color = "";
+    doel.textContent = "Bezig met controleren...";
+    fetch("https://api.languagetool.org/v2/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ language: "nl", text: tekst }).toString()
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      var m = (d.matches || []).filter(function (x) { return geenVakwoord(x, tekst); }).slice(0, 10);
+      doel.innerHTML = "";
+      if (!m.length) { doel.textContent = "Geen taalfouten gevonden."; doel.style.color = "#14572c"; return; }
+      doel.style.color = "#8c1d18";
+      m.forEach(function (x) {
+        var woord = tekst.substr(x.offset, x.length).trim();
+        var tips = (x.replacements || []).slice(0, 3).map(function (v) { return v.value; }).join(", ");
+        var regel = document.createElement("div");
+        regel.textContent = '"' + woord + '": ' + x.message + (tips ? " Suggestie: " + tips : "");
+        doel.appendChild(regel);
+      });
+    }).catch(function () { doel.textContent = "De taalcontrole is even niet bereikbaar."; });
+  });
+
+  el("d-opslaan").addEventListener("click", function () {
+    var titel = el("d-titel").value.trim();
+    var tekst = el("d-tekst").value.trim();
+    if (!titel || !tekst) { status("d-status", "Vul in elk geval de titel en uw uitleg in.", "err"); return; }
+    status("d-status", "Bezig...");
+    var basis = {
+      titel: titel,
+      samenvatting: el("d-kort").value.trim() || null,
+      tekst: tekst,
+      gepubliceerd: el("d-publiek").checked
+    };
+    var fotoFile = el("d-foto").files[0];
+    var fotoBelofte = fotoFile ? verkleinPlaatje(fotoFile).then(function (klein) { return uploadLosseFoto("gids", klein); }) : Promise.resolve(undefined);
+    fotoBelofte.then(function (fotoUrl) {
+      if (fotoUrl !== undefined) basis.foto_url = fotoUrl;
+      var id = el("d-id").value;
+      if (id) return sb.from("cbl_gids").update(basis).eq("id", id);
+      // Een nieuw hoofdstuk komt achteraan; het webadres maakt de database zelf uit de titel
+      basis.volgorde = gidsRijen.reduce(function (hoogste, r) { return Math.max(hoogste, r.volgorde); }, 0) + 1;
+      return sb.from("cbl_gids").insert(basis);
+    }).then(function (res) {
+      if (res && res.error) throw res.error;
+      status("d-status", basis.gepubliceerd
+        ? "Gelukt! Het hoofdstuk staat op de site."
+        : "Bewaard. Het hoofdstuk staat nog niet op de site.", "ok");
+      wisGidsKladje();
+      vulGidsForm(null);
+      laadGids();
+    }).catch(function () { status("d-status", "Dat lukte niet. Probeer het nog eens.", "err"); });
+  });
+
+  // Een hoofdstuk een plek hoger of lager zetten: de hele lijst krijgt opnieuw een nummer
+  function verplaatsGids(index, stap) {
+    var doelIndex = index + stap;
+    if (doelIndex < 0 || doelIndex >= gidsRijen.length) return;
+    var lijst = gidsRijen.slice();
+    var verplaatst = lijst.splice(index, 1)[0];
+    lijst.splice(doelIndex, 0, verplaatst);
+    var klussen = [];
+    lijst.forEach(function (r, i) {
+      if (r.volgorde !== i + 1) klussen.push(sb.from("cbl_gids").update({ volgorde: i + 1 }).eq("id", r.id));
+    });
+    Promise.all(klussen).then(laadGids);
+  }
+
+  function laadGids() {
+    sb.from("cbl_gids").select("*").order("volgorde").order("created_at").then(function (res) {
+      var doel = el("gidsbeheerlijst");
+      doel.innerHTML = "";
+      gidsRijen = res.data || [];
+      updateGidsVoorbeeld();
+      if (!gidsRijen.length) { doel.innerHTML = '<div class="blok klein">Nog geen hoofdstukken. Het eerste schrijft u hierboven.</div>'; return; }
+      gidsRijen.forEach(function (h, i) {
+        var b = document.createElement("div");
+        b.className = "lijstregel";
+        b.innerHTML =
+          '<span class="rondje"></span>' +
+          '<div class="info"><div class="badges">' +
+            (h.gepubliceerd ? '<span class="badge live">Op de site</span>' : '<span class="badge uit">Niet op de site</span>') +
+          '</div><b></b><div class="meta"></div></div>' +
+          '<div class="ikoontjes">' +
+            '<button class="ikn omhoog" type="button" title="Zet dit hoofdstuk een plek hoger">▲</button>' +
+            '<button class="ikn omlaag" type="button" title="Zet dit hoofdstuk een plek lager">▼</button>' +
+            '<button class="ikn bewerkknop" type="button" title="Bewerk dit hoofdstuk">✏️</button>' +
+            (h.slug && h.gepubliceerd ? '<a class="ikn" title="Bekijk op de site" target="_blank" href="/dialux-uitleg/' + h.slug + '">↗</a>' : "") +
+            '<button class="ikn rood wegknop" type="button" title="Verwijder dit hoofdstuk">🗑️</button>' +
+          '</div>';
+        b.querySelector(".rondje").textContent = i + 1;
+        b.querySelector(".info b").textContent = h.titel;
+        b.querySelector(".meta").textContent = (h.samenvatting || "").trim();
+        b.querySelector(".omhoog").disabled = i === 0;
+        b.querySelector(".omlaag").disabled = i === gidsRijen.length - 1;
+        b.querySelector(".omhoog").addEventListener("click", function () { verplaatsGids(i, -1); });
+        b.querySelector(".omlaag").addEventListener("click", function () { verplaatsGids(i, 1); });
+        b.querySelector(".bewerkknop").addEventListener("click", function () { wisGidsKladje(); vulGidsForm(h); });
+        b.querySelector(".wegknop").addEventListener("click", function () {
+          if (confirm('Hoofdstuk "' + h.titel + '" definitief verwijderen?')) {
+            sb.from("cbl_gids").delete().eq("id", h.id).then(laadGids);
           }
         });
         doel.appendChild(b);

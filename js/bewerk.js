@@ -69,7 +69,7 @@
       if (h.indexOf("#") !== -1 || h.indexOf("beheer") !== -1) return;
       // Zowel "projecten.html" (op gewone pagina's) als "/projecten.html"
       // (op project- en berichtpagina's) zijn interne links
-      var binnen = /^\/?[a-z-]+\.html/.test(h) || /^\/(projecten|nieuws)\//.test(h) || h === "/";
+      var binnen = /^\/?[a-z-]+\.html/.test(h) || /^\/(projecten|nieuws|dialux-uitleg)\//.test(h) || h === "/";
       if (binnen) {
         a.setAttribute("href", h.split("?")[0] + "#bewerken");
       } else if (h.charAt(0) === "?") {
@@ -104,13 +104,15 @@
       el.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
-        openVenster(huidigeTekst(el, {}), el.dataset.enkel !== undefined, function (nieuw, klaar) {
+        // Heeft de pagina de echte tekst meegegeven (hoofdstukken met opmaaktekens)? Gebruik die dan
+        var begin = el.cblBron !== undefined ? el.cblBron : huidigeTekst(el, {});
+        openVenster(begin, el.dataset.enkel !== undefined, function (nieuw, klaar) {
           var wijziging = {};
           wijziging[d[1]] = nieuw;
           sb.from(d[0]).update(wijziging).eq("id", d[2]).then(function (res) {
             if (res.error) { klaar("Opslaan is niet gelukt. Probeer het nog eens."); return; }
             var eigenKnop = el.querySelector(".bw-knop");
-            window.cblVulTekst(el, nieuw);
+            if (el.cblHerteken) el.cblHerteken(nieuw); else window.cblVulTekst(el, nieuw);
             if (eigenKnop) el.appendChild(eigenKnop);
             if (el.tagName === "H1") document.title = nieuw + " | CB-lighting";
             klaar(null);

@@ -1,7 +1,7 @@
 // Zorgt dat project- en berichtpagina's hun eigen titel, samenvatting en foto
 // al in de broncode hebben. Daardoor tonen LinkedIn, Facebook en WhatsApp bij het
 // delen het echte artikel, en leest Google de juiste gegevens zonder javascript.
-// /projecten/<naam> en /nieuws/<naam> komen hier binnen via vercel.json.
+// /projecten/<naam>, /nieuws/<naam> en /dialux-uitleg/<naam> komen hier binnen via vercel.json.
 
 const SUPABASE_URL = "https://koxjqujkyupcswooajns.supabase.co";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtveGpxdWpreXVwY3N3b29ham5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4NjI4MDcsImV4cCI6MjA5NDQzODgwN30.ugZ3zuYmU-Se3hSkL-68KjdsyaKYylbPvoLFKPkniyw";
@@ -12,12 +12,14 @@ function esc(t) {
 }
 
 export default async function handler(req, res) {
-  const soort = req.query.soort === "project" ? "project" : "bericht";
+  const SOORTEN = {
+    project: { tabel: "cbl_projecten", tekstveld: "omschrijving", pad: "projecten", sjabloon: "/project.html" },
+    bericht: { tabel: "cbl_nieuws", tekstveld: "tekst", pad: "nieuws", sjabloon: "/bericht.html" },
+    hoofdstuk: { tabel: "cbl_gids", tekstveld: "tekst", pad: "dialux-uitleg", sjabloon: "/hoofdstuk.html" }
+  };
+  const soort = SOORTEN[req.query.soort] ? req.query.soort : "bericht";
   const slug = String(req.query.slug || "");
-  const tabel = soort === "project" ? "cbl_projecten" : "cbl_nieuws";
-  const tekstveld = soort === "project" ? "omschrijving" : "tekst";
-  const pad = soort === "project" ? "projecten" : "nieuws";
-  const sjabloon = soort === "project" ? "/project.html" : "/bericht.html";
+  const { tabel, tekstveld, pad, sjabloon } = SOORTEN[soort];
 
   let rij = null;
   try {
@@ -42,8 +44,13 @@ export default async function handler(req, res) {
   }
 
   if (rij) {
-    const titel = esc(rij.titel);
-    const beschrijving = esc(String(rij[tekstveld] || "").replace(/\s+/g, " ").trim().slice(0, 155));
+    const titel = esc(rij.titel + (soort === "hoofdstuk" ? " | DIALux-uitleg" : ""));
+    // Bij een hoofdstuk: liever de eigen samenvatting, en anders de tekst zonder opmaaktekens
+    const bron = soort === "hoofdstuk"
+      ? (String(rij.samenvatting || "").trim() ||
+         String(rij.tekst || "").replace(/\[plaatje:[^\]]*\]/gi, " ").replace(/^\s*(#+|[-•])\s+/gm, ""))
+      : rij[tekstveld];
+    const beschrijving = esc(String(bron || "").replace(/\s+/g, " ").trim().slice(0, 155));
     const url = BASIS + "/" + pad + "/" + rij.slug;
     const foto = esc(rij.foto_url || BASIS + "/assets/og.png");
 

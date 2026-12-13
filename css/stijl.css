@@ -57,8 +57,10 @@ footer .logo img { height: 30px; }
 .menu { display: flex; gap: 4px; align-items: center; }
 .menu a {
   color: #cdd8e4; text-decoration: none; font-size: .95rem; font-weight: 500;
-  padding: 8px 12px; border-radius: 8px;
+  padding: 8px 12px; border-radius: 8px; white-space: nowrap;
 }
+/* Zeven menupunten: op een smaller scherm iets compacter, zodat alles op één regel blijft */
+@media (max-width: 1160px) { .menu { gap: 2px; } .menu a { padding: 8px 8px; font-size: .9rem; } }
 .menu a:hover { color: var(--wit); background: rgba(255, 255, 255, .07); }
 .menu a.actief { color: var(--wit); background: rgba(255, 255, 255, .10); }
 .menu a.cta {
@@ -94,7 +96,7 @@ body.beheerder .belknop { display: none !important; }
 /* Belknop in de balk: alleen op telefoonformaat, en alleen als er een nummer is ingesteld */
 .belknop { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .hamburger { display: block; }
   body.tel-actief .belknop {
     display: grid; place-items: center;
@@ -109,7 +111,7 @@ body.beheerder .belknop { display: none !important; }
     border-bottom: 1px solid rgba(255, 255, 255, .1);
   }
   .menu.open { display: flex; }
-  .menu a { padding: 12px 14px; }
+  .menu a { padding: 12px 14px; font-size: .95rem; }
   .menu a.cta { margin-left: 0; text-align: center; margin-top: 6px; }
 }
 
@@ -391,3 +393,48 @@ footer ul { list-style: none; display: grid; gap: 8px; }
   content: ""; position: absolute; left: 5px; top: 9px; width: 8px; height: 4px;
   border-left: 2px solid var(--nacht); border-bottom: 2px solid var(--nacht); transform: rotate(-45deg);
 }
+
+/* ---------- DIALux-uitleg ---------- */
+
+/* Overzicht: de hoofdstukken onder elkaar, genummerd */
+.gidslijst { display: grid; gap: 14px; max-width: 860px; }
+.gidsrij {
+  display: flex; align-items: center; gap: 20px;
+  background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--rond);
+  padding: 20px 24px; box-shadow: var(--schaduw);
+  color: inherit; text-decoration: none; transition: transform .15s ease, border-color .15s ease;
+}
+.gidsrij:hover { transform: translateY(-2px); border-color: var(--amber); }
+.gidsrij .nummer {
+  flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--nacht); color: var(--amber); font-weight: 800; font-size: 1.15rem;
+}
+.gidsrij .midden { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.gidsrij b { font-size: 1.12rem; }
+.gidsrij .kort { color: var(--grijs); font-size: .95rem; }
+.gidsrij .pijl { flex: none; color: var(--amber-donker); font-weight: 700; font-size: .95rem; white-space: nowrap; }
+@media (max-width: 640px) {
+  .gidsrij { padding: 16px; gap: 14px; }
+  .gidsrij .pijl { display: none; }
+}
+
+/* Hoofdstukpagina */
+.hoofdstuklabel { color: var(--amber); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+.gidstekst p { white-space: pre-line; }
+.gidstekst h2 { font-size: 1.35rem; margin: 34px 0 12px; color: var(--inkt); }
+.gidstekst h2:first-child { margin-top: 0; }
+.gidstekst ul { margin: 0 0 14px 22px; color: var(--grijs); font-size: 1.05rem; line-height: 1.7; }
+.gidstekst li { margin-bottom: 4px; }
+.gidstekst figure { margin: 26px 0; }
+.gidstekst figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--lijn); box-shadow: var(--schaduw); }
+.gidstekst figcaption { color: var(--grijs); font-size: .9rem; margin-top: 8px; font-style: italic; }
+
+.gidsnav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 780px; margin-top: 36px; }
+.gidsnav a {
+  display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--lijn); border-radius: 12px;
+  text-decoration: none; color: inherit; background: var(--wit); transition: border-color .15s ease;
+}
+.gidsnav a:hover { border-color: var(--amber); }
+.gidsnav small { color: var(--amber-donker); font-weight: 700; font-size: .85rem; }
+.gidsnav .volgende { text-align: right; }
+@media (max-width: 640px) { .gidsnav { grid-template-columns: 1fr; } .gidsnav .volgende { text-align: left; } .gidsnav span { display: none; } }

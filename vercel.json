@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/projecten/:slug", "destination": "/api/detail?soort=project&slug=:slug" },
     { "source": "/nieuws/:slug", "destination": "/api/detail?soort=bericht&slug=:slug" },
+    { "source": "/dialux-uitleg/:slug", "destination": "/api/detail?soort=hoofdstuk&slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ],
   "redirects": [
@@ -18,6 +19,8 @@
     { "source": "/nieuws", "destination": "/nieuws.html", "permanent": true },
     { "source": "/projecten", "destination": "/projecten.html", "permanent": true },
     { "source": "/lichtberekeningen", "destination": "/lichtberekeningen.html", "permanent": true },
+    { "source": "/dialux-uitleg", "destination": "/dialux-uitleg.html", "permanent": true },
+    { "source": "/dialux", "destination": "/dialux-uitleg.html", "permanent": true },
     { "source": "/blog/:pad*", "destination": "/nieuws.html", "permanent": true },
     { "source": "/richtlijnen-wat-doe-je-er-mee", "destination": "/nieuws.html", "permanent": true }
   ]

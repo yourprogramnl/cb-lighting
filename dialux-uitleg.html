@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIALux-uitleg: lichtberekeningen maken in DIALux evo | CB-lighting</title>
+  <meta name="description" content="Uitleg over het maken van lichtberekeningen in DIALux evo, hoofdstuk voor hoofdstuk, door Chris Bakker. Met voorbeelden uit bijna 25 jaar praktijk.">
+  <link rel="canonical" href="https://cb-lighting.nl/dialux-uitleg.html">
+  <meta property="og:image" content="https://cb-lighting.nl/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="CB Lighting, naar de homepage">
+      <img src="assets/logo-wit.png" alt="CB Lighting, lichtberekeningen">
+    </a>
+    <a class="belknop" href="#" aria-label="Bel CB-lighting"><svg viewBox="0 0 24 24" fill="none" stroke="#0c1929" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+    <button class="hamburger" aria-label="Menu openen"><span></span><span></span><span></span></button>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="over-cb-lighting.html">Over CB-lighting</a>
+      <a href="lichtberekeningen.html">Lichtberekeningen</a>
+      <a href="dialux-uitleg.html" class="actief">DIALux-uitleg</a>
+      <a href="nieuws.html">Nieuws</a>
+      <a href="projecten.html">Projecten</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap" style="padding-bottom:64px">
+    <h1 data-tekst="gids_titel" data-enkel>Lichtberekeningen maken in DIALux evo</h1>
+    <p class="sub" data-tekst="gids_intro" data-enkel>Hoe zet je een lichtberekening op in DIALux evo, en waar let je op? Chris Bakker legt het stap voor stap uit, met voorbeelden uit bijna 25 jaar praktijk. De uitleg groeit hoofdstuk voor hoofdstuk.</p>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap">
+    <div class="gidslijst" id="gidslijst">
+      <div class="leegmelding">Hoofdstukken worden geladen...</div>
+    </div>
+  </div>
+</section>
+
+<section class="ctastrook">
+  <div class="wrap">
+    <div>
+      <h2 data-tekst="nw_cta_kop" data-enkel>Vragen of reacties?</h2>
+      <p data-tekst="nw_cta_tekst" data-enkel>Chris praat graag over het vak. Stuur gerust een bericht.</p>
+      <p data-telblok style="display:none;margin-top:8px">Liever direct bellen? <a data-tellink href="#" style="color:var(--gloed);font-weight:700"></a></p>
+    </div>
+    <a class="knop vol" href="contact.html">Neem contact op</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html" style="margin-bottom:14px"><img src="assets/logo-wit.png" alt="CB Lighting"></a>
+      <p data-tekst="footer_tekst" data-enkel>Kennis en verhalen over licht en verlichting, door Chris Bakker. Bijna 25 jaar ervaring met openbare verlichting, terreinen, kantoren en bedrijfshallen.</p>
+      <p style="margin-top:12px" data-tekst="contact_adres" data-enkel>Zijpenberg 115, 2905 RN Capelle aan den IJssel</p>
+    </div>
+    <div>
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="lichtberekeningen.html">Lichtberekeningen</a></li>
+        <li><a href="dialux-uitleg.html">DIALux-uitleg</a></li>
+        <li><a href="projecten.html">Projecten</a></li>
+        <li><a href="nieuws.html">Nieuws</a></li>
+        <li><a href="over-cb-lighting.html">Over CB-lighting</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a data-maillink href="contact.html">Stuur een bericht</a></li>
+        <li data-telblok style="display:none"><a data-tellink href="#"></a></li>
+        <li><a href="contact.html">Contactformulier</a></li>
+        <li><a href="https://www.linkedin.com/in/ccbakker/" target="_blank" rel="noopener">Volg Chris op LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="onderbalk">
+    <div class="wrap">
+      <span>© <span data-jaar>2026</span> CB-lighting</span>
+      <span>Concreet en betrouwbaar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/gids.js"></script>
+<script>
+cblLees("cbl_gids?select=id,titel,samenvatting,tekst,slug&gepubliceerd=eq.true&order=volgorde.asc,created_at.asc")
+  .then(function (items) {
+    var doel = document.getElementById("gidslijst");
+    doel.innerHTML = "";
+    if (!items.length) {
+      doel.innerHTML = '<div class="leegmelding">Het eerste hoofdstuk wordt nu geschreven. Kom binnenkort nog eens kijken.</div>';
+      return;
+    }
+    items.forEach(function (h, i) {
+      var rij = document.createElement("a");
+      rij.className = "gidsrij";
+      rij.href = "/dialux-uitleg/" + h.slug;
+      rij.innerHTML = '<span class="nummer"></span><span class="midden"><b></b><span class="kort"></span></span><span class="pijl">Lees &rarr;</span>';
+      rij.querySelector(".nummer").textContent = i + 1;
+      rij.querySelector("b").textContent = h.titel;
+      var kort = (h.samenvatting || "").trim();
+      if (!kort) {
+        kort = cblGidsKaal(h.tekst);
+        if (kort.length > 150) kort = kort.slice(0, 150).replace(/\s+\S*$/, "") + "...";
+      }
+      rij.querySelector(".kort").textContent = kort;
+      doel.appendChild(rij);
+    });
+  })
+  .catch(function () {
+    document.getElementById("gidslijst").innerHTML = '<div class="leegmelding">De hoofdstukken konden niet geladen worden.</div>';
+  });
+</script>
+</body>
+</html>
