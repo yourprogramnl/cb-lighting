@@ -356,10 +356,13 @@ a.nieuwsitem:hover { transform: translateY(-3px); border-color: var(--amber); }
 
 /* ---------- CTA-strook ---------- */
 
-.ctastrook { background: linear-gradient(120deg, var(--nacht) 0%, var(--nacht-3) 100%); color: var(--wit); }
-.ctastrook .wrap { padding: 64px 22px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
-.ctastrook h2 { font-size: clamp(1.4rem, 2.8vw, 1.9rem); max-width: 560px; }
-.ctastrook p { color: #c7d3df; margin-top: 8px; }
+/* Rustige afsluiter onderaan een pagina: een verwijzing, geen reclameblok */
+.ctastrook { background: var(--wolk); border-top: 1px solid var(--lijn); color: var(--inkt); }
+.ctastrook .wrap { padding: 40px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px 28px; flex-wrap: wrap; }
+.ctastrook h2 { font-size: 1.2rem; max-width: 560px; }
+.ctastrook p { color: var(--grijs); margin-top: 6px; }
+.striplink { color: var(--amber-donker); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.striplink:hover { text-decoration: underline; }
 
 /* ---------- Voettekst ---------- */
 

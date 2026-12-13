@@ -261,7 +261,7 @@
       <button class="tegel" data-open="gegevens">
         <span class="emoji">📇</span>
         <b>Uw gegevens</b>
-        <span>Adres, e-mailadres, telefoonnummer en KvK-nummer.</span>
+        <span>E-mailadres, telefoonnummer en KvK-nummer.</span>
       </button>
     </div>
   </div>
@@ -491,7 +491,6 @@
     <div class="blok">
       <h3>Uw gegevens</h3>
       <p class="subtekst">Deze gegevens staan onderaan de site en op de contactpagina.</p>
-      <div class="rijtje"><label for="g-adres">Adres</label><input type="text" id="g-adres"></div>
       <div class="rijtje"><label for="g-email">E-mailadres <span class="hint">(hierop ontvangt u post via de site)</span></label><input type="email" id="g-email"></div>
       <div class="rijtje"><label for="g-telefoon">Telefoonnummer <span class="hint">(leeg laten = niet op de site)</span></label><input type="text" id="g-telefoon"></div>
       <div class="rijtje"><label for="g-kvk">KvK-nummer <span class="hint">(leeg laten = niet op de site)</span></label><input type="text" id="g-kvk"></div>
@@ -1483,7 +1482,7 @@
   });
 
   // ---------- Gegevens ----------
-  var GEGEVENS_VELDEN = [["contact_adres", "g-adres"], ["contact_email", "g-email"], ["contact_telefoon", "g-telefoon"], ["contact_kvk", "g-kvk"]];
+  var GEGEVENS_VELDEN = [["contact_email", "g-email"], ["contact_telefoon", "g-telefoon"], ["contact_kvk", "g-kvk"]];
   function laadGegevens() {
     sb.from("cbl_teksten").select("*").then(function (res) {
       var map = {};
