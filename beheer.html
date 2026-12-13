@@ -347,11 +347,25 @@
 
   <!-- DIALux-uitleg -->
   <div class="deel" id="deel-gids">
+    <div id="gids-lijstdeel">
     <button class="terug" data-terug>← Terug naar het begin</button>
+    <div class="blok">
+      <h3>Uw DIALux-uitleg</h3>
+      <p class="subtekst">Hieronder staan uw hoofdstukken, in de volgorde van de site. Een nieuw hoofdstuk begint u met de gele knop. Een bestaand hoofdstuk past u aan met het potloodje.</p>
+      <div class="knopjes">
+        <button class="kn hoofd" id="d-nieuwknop" type="button" style="font-size:1.08rem;padding:15px 26px">+ Hoofdstuk 1 schrijven</button>
+        <span class="status" id="dl-status"></span>
+      </div>
+    </div>
+    <div id="gidsbeheerlijst"></div>
+    </div>
+
+    <div id="gids-schrijfdeel" style="display:none">
+    <button class="terug" id="d-teruglijst" type="button">← Terug naar uw hoofdstukken</button>
     <div class="formgrid gidsgrid">
     <div class="blok">
-      <h3 id="gidsformtitel">Een hoofdstuk schrijven</h3>
-      <p class="subtekst">Schrijf hier een hoofdstuk van uw DIALux-uitleg. Gewoon vertellen, zoals in uw LinkedIn-berichten. Rechts ziet u meteen hoe het op de site komt.</p>
+      <h3 id="gidsformtitel">Hoofdstuk 1 schrijven</h3>
+      <p class="subtekst">Gewoon vertellen, zoals in uw LinkedIn-berichten. Rechts ziet u meteen hoe het op de site komt. Klaar? Klik onderaan op de gele knop. Daarna kunt u aan het volgende hoofdstuk beginnen.</p>
       <input type="hidden" id="d-id">
       <div class="rijtje"><label for="d-titel">Titel van het hoofdstuk</label><input type="text" id="d-titel" spellcheck="true" lang="nl" placeholder="Bijvoorbeeld: Reflectiewaarden en onderhoudsfactor"></div>
       <div class="rijtje"><label for="d-kort">Waar gaat dit hoofdstuk over? <span class="hint">(één of twee zinnen, hoeft niet)</span></label><textarea id="d-kort" style="min-height:70px" spellcheck="true" lang="nl"></textarea><div class="klein">Dit zinnetje staat op de overzichtspagina onder de titel.</div></div>
@@ -372,7 +386,7 @@
       <div class="knopjes">
         <button class="kn hoofd" id="d-opslaan">Zet op de site</button>
         <button class="kn stil" id="d-taalknop">Taal controleren</button>
-        <button class="kn stil" id="d-nieuw" style="display:none">Annuleer bewerken</button>
+        <button class="kn stil" id="d-nieuw">Stoppen zonder opslaan</button>
         <span class="status" id="d-status"></span>
       </div>
     </div>
@@ -386,9 +400,7 @@
       </div>
     </div>
     </div>
-    <h3 style="margin:22px 4px 6px">Uw hoofdstukken</h3>
-    <p class="klein" style="margin:0 4px 12px">Zo staan ze op de site, van boven naar beneden. Met de pijltjes zet u een hoofdstuk hoger of lager.</p>
-    <div id="gidsbeheerlijst"></div>
+    </div>
   </div>
 
   <!-- Veelgestelde vragen -->
@@ -1112,12 +1124,26 @@
     el("dv-foto").style.display = url ? "" : "none";
     if (url) el("dv-fotoimg").src = url;
     // Welk nummer krijgt dit hoofdstuk op de site?
-    var id = el("d-id").value;
-    var zichtbaar = gidsRijen.filter(function (r) { return r.gepubliceerd; });
-    var plek = -1;
-    zichtbaar.forEach(function (r, i) { if (r.id === id) plek = i; });
-    el("dv-nummer").textContent = "DIALux-uitleg · hoofdstuk " + (plek > -1 ? plek + 1 : zichtbaar.length + 1);
+    el("dv-nummer").textContent = "DIALux-uitleg · hoofdstuk " + gidsNummer();
+    el("gidsformtitel").textContent = "Hoofdstuk " + gidsNummer() + (el("d-id").value ? " aanpassen" : " schrijven");
+    el("d-nieuwknop").textContent = "+ Hoofdstuk " + (gidsRijen.length + 1) + " schrijven";
   }
+  // Het nummer van het hoofdstuk dat nu in het schrijfscherm staat
+  function gidsNummer() {
+    var id = el("d-id").value;
+    var plek = -1;
+    gidsRijen.forEach(function (r, i) { if (r.id === id) plek = i; });
+    return plek > -1 ? plek + 1 : gidsRijen.length + 1;
+  }
+  // Wisselen tussen de lijst met hoofdstukken en het schrijfscherm
+  function toonGidsSchrijf(aan) {
+    el("gids-lijstdeel").style.display = aan ? "none" : "";
+    el("gids-schrijfdeel").style.display = aan ? "" : "none";
+    if (aan) { groeiMee(el("d-kort")); groeiMee(el("d-tekst")); }
+    window.scrollTo({ top: 0 });
+  }
+  el("d-nieuwknop").addEventListener("click", function () { vulGidsForm(null); toonGidsSchrijf(true); el("d-titel").focus(); });
+  el("d-teruglijst").addEventListener("click", function () { toonGidsSchrijf(false); });
 
   // Wat u typt wordt tussendoor onthouden in deze browser. Valt de verbinding weg
   // of klikt u per ongeluk weg, dan staat de tekst er de volgende keer weer.
@@ -1137,11 +1163,8 @@
     el("d-titel").value = k.titel || "";
     el("d-kort").value = k.kort || "";
     el("d-tekst").value = k.tekst || "";
-    if (k.id) {
-      el("gidsformtitel").textContent = "Hoofdstuk bewerken";
-      el("d-nieuw").style.display = "";
-    }
     updateGidsVoorbeeld();
+    toonGidsSchrijf(true);
     var s = el("d-status");
     s.textContent = "Uw tekst van de vorige keer is teruggezet. Hij is nog niet opgeslagen.";
     s.className = "status ok";
@@ -1161,12 +1184,13 @@
     el("d-foto").value = "";
     el("d-taal").textContent = "";
     dFotoBestaand = (h && h.foto_url) || null;
-    el("gidsformtitel").textContent = h ? "Hoofdstuk bewerken" : "Een hoofdstuk schrijven";
-    el("d-nieuw").style.display = h ? "" : "none";
     updateGidsVoorbeeld();
-    if (h) window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  el("d-nieuw").addEventListener("click", function () { wisGidsKladje(); vulGidsForm(null); });
+  el("d-nieuw").addEventListener("click", function () {
+    var bezig = el("d-titel").value.trim() || el("d-tekst").value.trim();
+    if (bezig && !confirm("Stoppen zonder opslaan? Wat u net heeft getypt of veranderd gaat dan verloren.")) return;
+    wisGidsKladje(); vulGidsForm(null); toonGidsSchrijf(false);
+  });
 
   // Zet een stukje tekst op een eigen regel, op de plek van de cursor.
   // "kies" is het stukje dat daarna geselecteerd staat, zodat u er meteen overheen typt.
@@ -1281,11 +1305,13 @@
       return sb.from("cbl_gids").insert(basis);
     }).then(function (res) {
       if (res && res.error) throw res.error;
-      status("d-status", basis.gepubliceerd
-        ? "Gelukt! Het hoofdstuk staat op de site."
-        : "Bewaard. Het hoofdstuk staat nog niet op de site.", "ok");
+      var nr = gidsNummer();
       wisGidsKladje();
       vulGidsForm(null);
+      toonGidsSchrijf(false);
+      status("dl-status", basis.gepubliceerd
+        ? "Gelukt! Hoofdstuk " + nr + " staat op de site."
+        : "Bewaard. Hoofdstuk " + nr + " staat nog niet op de site.", "ok");
       laadGids();
     }).catch(function () { status("d-status", "Dat lukte niet. Probeer het nog eens.", "err"); });
   });
@@ -1310,7 +1336,7 @@
       doel.innerHTML = "";
       gidsRijen = res.data || [];
       updateGidsVoorbeeld();
-      if (!gidsRijen.length) { doel.innerHTML = '<div class="blok klein">Nog geen hoofdstukken. Het eerste schrijft u hierboven.</div>'; return; }
+      if (!gidsRijen.length) { doel.innerHTML = '<div class="blok klein">Er staan nog geen hoofdstukken. Klik op de gele knop hierboven om met hoofdstuk 1 te beginnen.</div>'; return; }
       gidsRijen.forEach(function (h, i) {
         var b = document.createElement("div");
         b.className = "lijstregel";
@@ -1322,7 +1348,7 @@
           '<div class="ikoontjes">' +
             '<button class="ikn omhoog" type="button" title="Zet dit hoofdstuk een plek hoger">▲</button>' +
             '<button class="ikn omlaag" type="button" title="Zet dit hoofdstuk een plek lager">▼</button>' +
-            '<button class="ikn bewerkknop" type="button" title="Bewerk dit hoofdstuk">✏️</button>' +
+            '<button class="ikn bewerkknop" type="button" title="Pas dit hoofdstuk aan">✏️</button>' +
             (h.slug && h.gepubliceerd ? '<a class="ikn" title="Bekijk op de site" target="_blank" href="/dialux-uitleg/' + h.slug + '">↗</a>' : "") +
             '<button class="ikn rood wegknop" type="button" title="Verwijder dit hoofdstuk">🗑️</button>' +
           '</div>';
@@ -1333,7 +1359,7 @@
         b.querySelector(".omlaag").disabled = i === gidsRijen.length - 1;
         b.querySelector(".omhoog").addEventListener("click", function () { verplaatsGids(i, -1); });
         b.querySelector(".omlaag").addEventListener("click", function () { verplaatsGids(i, 1); });
-        b.querySelector(".bewerkknop").addEventListener("click", function () { wisGidsKladje(); vulGidsForm(h); });
+        b.querySelector(".bewerkknop").addEventListener("click", function () { wisGidsKladje(); vulGidsForm(h); toonGidsSchrijf(true); });
         b.querySelector(".wegknop").addEventListener("click", function () {
           if (confirm('Hoofdstuk "' + h.titel + '" definitief verwijderen?')) {
             sb.from("cbl_gids").delete().eq("id", h.id).then(laadGids);
